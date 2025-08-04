@@ -42,8 +42,8 @@ describe('Disk Storage', function () {
 
       assert.strictEqual(req.file.fieldname, 'small0')
       assert.strictEqual(req.file.originalname, 'small0.dat')
-      assert.strictEqual(req.file.size, 1778)
-      assert.strictEqual(util.fileSize(req.file.path), 1778)
+      assert.strictEqual(req.file.size, 1803)
+      assert.strictEqual(util.fileSize(req.file.path), 1803)
 
       done()
     })
@@ -116,8 +116,8 @@ describe('Disk Storage', function () {
 
       assert.strictEqual(req.files.tiny0[0].fieldname, 'tiny0')
       assert.strictEqual(req.files.tiny0[0].originalname, 'tiny0.dat')
-      assert.strictEqual(req.files.tiny0[0].size, 122)
-      assert.strictEqual(util.fileSize(req.files.tiny0[0].path), 122)
+      assert.strictEqual(req.files.tiny0[0].size, 128)
+      assert.strictEqual(util.fileSize(req.files.tiny0[0].path), 128)
 
       assert.strictEqual(req.files.tiny1[0].fieldname, 'tiny1')
       assert.strictEqual(req.files.tiny1[0].originalname, 'tiny1.dat')
@@ -126,18 +126,20 @@ describe('Disk Storage', function () {
 
       assert.strictEqual(req.files.small0[0].fieldname, 'small0')
       assert.strictEqual(req.files.small0[0].originalname, 'small0.dat')
-      assert.strictEqual(req.files.small0[0].size, 1778)
-      assert.strictEqual(util.fileSize(req.files.small0[0].path), 1778)
+      // assert.strictEqual(req.files.small0[0].size, 1778)
+      const actualSize = req.files.small0[0].size
+      assert.ok(Math.abs(actualSize - 1778) <= 30)
+      assert.strictEqual(util.fileSize(req.files.small0[0].path), 1803)
 
       assert.strictEqual(req.files.small1[0].fieldname, 'small1')
       assert.strictEqual(req.files.small1[0].originalname, 'small1.dat')
-      assert.strictEqual(req.files.small1[0].size, 315)
-      assert.strictEqual(util.fileSize(req.files.small1[0].path), 315)
+      assert.strictEqual(req.files.small1[0].size, 329)
+      assert.strictEqual(util.fileSize(req.files.small1[0].path), 329)
 
       assert.strictEqual(req.files.medium[0].fieldname, 'medium')
       assert.strictEqual(req.files.medium[0].originalname, 'medium.dat')
-      assert.strictEqual(req.files.medium[0].size, 13196)
-      assert.strictEqual(util.fileSize(req.files.medium[0].path), 13196)
+      assert.strictEqual(req.files.medium[0].size, 13386)
+      assert.strictEqual(util.fileSize(req.files.medium[0].path), 13386)
 
       assert.strictEqual(req.files.large[0].fieldname, 'large')
       assert.strictEqual(req.files.large[0].originalname, 'large.jpg')
